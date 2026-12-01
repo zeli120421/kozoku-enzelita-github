@@ -1,0 +1,1455 @@
+
+/* ======================================
+   MY KAZOKU JOURNAL
+   Japanese botanical scrapbook aesthetic
+====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #faf8f1;
+    --paper: #fffdf8;
+    --sage: #87977b;
+    --sage-dark: #465d49;
+    --sage-light: #e8ede2;
+    --green-pale: #f0f2e9;
+    --brown: #79634f;
+    --brown-light: #c7b6a1;
+    --pink: #e9c8bd;
+    --ink: #353d34;
+    --muted: #85877b;
+    --line: #d7dccc;
+    --white: #ffffff;
+    --shadow: 0 15px 45px rgba(73, 85, 63, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 82px;
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(250, 248, 241, 0.94);
+    border-bottom: 1px solid rgba(135, 151, 123, 0.18);
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sage-dark);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    font-size: 30px;
+    color: var(--sage);
+}
+
+.brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 7px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6f7668;
+    transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--sage);
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--sage-dark);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 570px;
+    padding: 75px 12% 65px;
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 55px;
+    background:
+        radial-gradient(ellipse at 85% 15%,
+        #e7e9d9 0%, transparent 35%),
+        var(--cream);
+    overflow: hidden;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--sage);
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 22px 0 17px;
+    font-size: clamp(58px, 7vw, 88px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    color: var(--sage-dark);
+}
+
+.hero h1 span {
+    color: var(--brown);
+    font-style: italic;
+}
+
+.hero-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage-dark);
+    margin-bottom: 5px;
+}
+
+.hero-translation {
+    max-width: 360px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
+    padding: 13px 21px;
+    border-radius: 5px;
+    background: var(--sage-dark);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.main-button:hover {
+    background: var(--brown);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.main-button span {
+    font-size: 17px;
+}
+
+.hero-art {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sun {
+    position: absolute;
+    top: 7%;
+    right: 8%;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #e7cdb2;
+    opacity: 0.7;
+}
+
+.hero-photo-frame {
+    position: relative;
+    z-index: 2;
+    width: 270px;
+    height: 330px;
+    padding: 10px;
+    background: var(--paper);
+    border: 1px solid #e2dfd0;
+    box-shadow: 12px 15px 0 #e0e4d5;
+    transform: rotate(3deg);
+}
+
+.hero-photo-frame img {
+    object-position: center;
+}
+
+.photo-fallback {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px;
+    background: #edf0e5;
+    color: var(--sage-dark);
+    text-align: center;
+}
+
+.photo-fallback span {
+    font-size: 35px;
+    color: var(--sage);
+}
+
+.photo-fallback p {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.photo-fallback small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.floating-note {
+    position: absolute;
+    z-index: 3;
+    right: -2%;
+    bottom: 15%;
+    padding: 12px 17px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    transform: rotate(-5deg);
+}
+
+.floating-note span {
+    color: var(--sage);
+    margin-right: 6px;
+}
+
+.flower {
+    position: absolute;
+    z-index: 1;
+    color: var(--pink);
+    font-size: 75px;
+}
+
+.flower-one {
+    top: 3%;
+    left: 4%;
+    transform: rotate(-15deg);
+}
+
+.flower-two {
+    bottom: 3%;
+    left: 2%;
+    font-size: 48px;
+    color: var(--sage);
+}
+
+.decor {
+    position: absolute;
+    color: var(--sage);
+    font-size: 35px;
+}
+
+.decor-one {
+    top: 15%;
+    left: 15%;
+}
+
+.decor-two {
+    right: 5%;
+    top: 30%;
+    letter-spacing: 5px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* GENERAL SECTION */
+
+.section {
+    padding: 95px 8%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 13px 0 12px;
+    color: var(--sage-dark);
+    font-size: clamp(33px, 4vw, 46px);
+    line-height: 1.3;
+}
+
+.section-heading h2 em {
+    color: var(--brown);
+}
+
+.section-heading > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--paper);
+}
+
+.about-card {
+    position: relative;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 50px 55px;
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 22px;
+    border: 1px solid #e6e7db;
+    border-radius: 8px;
+    background:
+        radial-gradient(circle at 100% 0%,
+        #eef0e5 0%, transparent 35%),
+        var(--cream);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.about-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown-light);
+}
+
+.about-content {
+    position: relative;
+    z-index: 1;
+}
+
+.japanese-label {
+    color: var(--sage);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.about-content h3 {
+    margin: 14px 0;
+    font-size: 28px;
+    color: var(--sage-dark);
+}
+
+.about-content > p {
+    max-width: 680px;
+    color: #73786c;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.family-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 38px;
+    margin-top: 30px;
+    padding-top: 23px;
+    border-top: 1px solid var(--line);
+}
+
+.family-count div {
+    display: flex;
+    flex-direction: column;
+}
+
+.family-count strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--sage-dark);
+}
+
+.family-count span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.about-decoration {
+    position: absolute;
+    right: 20px;
+    bottom: -45px;
+    color: rgba(135, 151, 123, 0.08);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 180px;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* FAMILY TREE */
+
+.family-section {
+    background:
+        radial-gradient(ellipse at 0% 40%,
+        #edf0e5 0%, transparent 28%),
+        var(--cream);
+}
+
+.tree-note {
+    max-width: 570px;
+    margin: 0 auto 48px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 253, 248, 0.75);
+    border: 1px dashed #cdd5c3;
+    border-radius: 6px;
+}
+
+.tree-note span {
+    color: var(--sage);
+    font-size: 28px;
+}
+
+.tree-note p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* PARENT ROW */
+
+.tree-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.parents {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 270px));
+    justify-content: center;
+    gap: 70px;
+    padding-bottom: 0;
+}
+
+.parent-card {
+    position: relative;
+}
+
+/* Horizontal line connecting father and mother */
+.parents::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 195px;
+    left: 50%;
+    width: 340px;
+    max-width: calc(100% - 80px);
+    height: 1px;
+    background: var(--sage);
+    transform: translateX(-50%);
+    display: none;
+}
+
+/* Central line leading down to children */
+.parent-connector {
+    position: relative;
+    height: 75px;
+    width: 100%;
+}
+
+.parent-connector::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 35px;
+    background: var(--sage);
+}
+
+.parent-connector::after {
+    content: "";
+    position: absolute;
+    left: 16.666%;
+    right: 16.666%;
+    top: 35px;
+    height: 1px;
+    background: var(--sage);
+}
+
+.parent-connector span {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    height: 22px;
+    width: 1px;
+    background: var(--sage);
+}
+
+/* CHILDREN ROW */
+
+.children {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+    padding-top: 0;
+}
+
+.children .person-card {
+    position: relative;
+}
+
+/* Vertical lines above each child's card */
+.children .person-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    height: 40px;
+    width: 1px;
+    background: var(--sage);
+}
+
+.person-card {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid #e3e5d8;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(73, 85, 63, 0.055);
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.person-card:hover {
+    transform: translateY(-6px);
+    border-color: #c4d0b9;
+    box-shadow: 0 18px 38px rgba(73, 85, 63, 0.11);
+}
+
+.card-top {
+    min-height: 45px;
+    padding: 13px 15px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.role-number {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.tiny-flower {
+    color: var(--sage);
+    font-size: 18px;
+}
+
+.portrait {
+    position: relative;
+    height: 225px;
+    margin: 0 13px;
+    overflow: hidden;
+    background: var(--green-pale);
+    border-radius: 3px;
+}
+
+.portrait img {
+    transition: transform 0.5s ease;
+}
+
+.person-card:hover .portrait img {
+    transform: scale(1.04);
+}
+
+.portrait-label {
+    position: absolute;
+    bottom: 9px;
+    left: 9px;
+    padding: 5px 8px;
+    background: rgba(255, 253, 248, 0.92);
+    color: var(--sage-dark);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.person-info {
+    padding: 20px 19px 22px;
+}
+
+.jp-name {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--sage);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.person-info h3 {
+    font-size: 23px;
+    line-height: 1.35;
+    color: var(--sage-dark);
+}
+
+.romaji {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--brown);
+    font-size: 10px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.mini-divider {
+    width: 35px;
+    height: 2px;
+    margin: 16px 0;
+    background: var(--pink);
+}
+
+.person-info h4 {
+    margin-bottom: 8px;
+    color: var(--sage-dark);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.person-info p {
+    color: #7b7d71;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.editable {
+    color: var(--brown);
+    font-weight: 700;
+}
+
+.trait {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.me-card {
+    border-top: 3px solid var(--sage);
+}
+
+.me-card .portrait {
+    background: #eee7dc;
+}
+
+.tree-caption {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.tree-caption > span {
+    color: var(--sage);
+    font-size: 20px;
+    letter-spacing: 7px;
+}
+
+.tree-caption p {
+    margin-top: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 17px;
+    color: var(--sage-dark);
+}
+
+.tree-caption small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CLOSING */
+
+.closing {
+    position: relative;
+    padding: 85px 20px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+        #e7eadc, transparent 65%),
+        #f0f1e8;
+}
+
+.closing-flower {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--sage);
+    font-size: 36px;
+}
+
+.closing-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--sage-dark);
+    font-size: 13px;
+}
+
+.closing h2 {
+    margin: 18px 0;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.35;
+    color: var(--sage-dark);
+}
+
+.closing > p:not(.closing-jp) {
+    max-width: 430px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.closing-line {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--brown);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--sage-dark);
+    color: #e9ecdf;
+}
+
+.footer-brand {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footer p,
+.back-top {
+    font-size: 10px;
+    color: #d1d9c9;
+}
+
+.back-top {
+    transition: color 0.2s;
+}
+
+.back-top:hover {
+    color: white;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-left: 7%;
+        padding-right: 7%;
+        gap: 25px;
+    }
+
+    .hero-photo-frame {
+        width: 230px;
+        height: 290px;
+    }
+
+    .section {
+        padding: 75px 5%;
+    }
+
+    .parents {
+        gap: 35px;
+        grid-template-columns: repeat(2, minmax(0, 260px));
+    }
+
+    .children {
+        gap: 14px;
+    }
+
+    .portrait {
+        height: 190px;
+        margin: 0 9px;
+    }
+
+    .person-info {
+        padding: 17px 13px 20px;
+    }
+
+    .person-info h3 {
+        font-size: 20px;
+    }
+
+    .person-info p {
+        font-size: 10px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        position: sticky;
+        min-height: auto;
+        padding: 12px 5%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .brand-icon {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        width: 100%;
+        padding-bottom: 3px;
+        gap: 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        flex-shrink: 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 7% 70px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 66px;
+    }
+
+    .hero-art {
+        min-height: 340px;
+    }
+
+    .hero-photo-frame {
+        width: 230px;
+        height: 270px;
+    }
+
+    .floating-note {
+        right: 0;
+        bottom: 12%;
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 33px;
+    }
+
+    .about-card {
+        padding: 27px 20px;
+        grid-template-columns: 25px 1fr;
+        gap: 10px;
+    }
+
+    .about-number {
+        font-size: 15px;
+    }
+
+    .about-content h3 {
+        font-size: 23px;
+    }
+
+    .about-content > p {
+        font-size: 12px;
+    }
+
+    .family-count {
+        gap: 20px;
+    }
+
+    .family-count strong {
+        font-size: 22px;
+    }
+
+    .family-count span {
+        font-size: 9px;
+    }
+
+    .about-decoration {
+        right: -10px;
+        bottom: -20px;
+        font-size: 110px;
+    }
+
+    .tree-note {
+        padding: 13px;
+        margin-bottom: 35px;
+    }
+
+    /*
+       Pada layar HP, kartu tetap mengikuti urutan
+       kakak -> saya -> adik agar mudah dibaca.
+    */
+    .parents {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .parents .portrait {
+        height: 155px;
+    }
+
+    .parents .person-info {
+        padding: 14px 11px 16px;
+    }
+
+    .parents .person-info h3 {
+        font-size: 18px;
+    }
+
+    .parents .person-info p {
+        font-size: 10px;
+    }
+
+    .parents .role-number {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+    .parents .card-top {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .parent-connector {
+        height: 48px;
+    }
+
+    .parent-connector::before {
+        height: 23px;
+    }
+
+    .parent-connector::after {
+        top: 23px;
+        left: 16.666%;
+        right: 16.666%;
+    }
+
+    .parent-connector span {
+        top: 23px;
+        height: 25px;
+    }
+
+    .children {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-left: 15px;
+    }
+
+    .children .person-card {
+        display: grid;
+        grid-template-columns: minmax(105px, 0.75fr) 1fr;
+        align-items: stretch;
+    }
+
+    .children .card-top {
+        grid-column: 1 / -1;
+        min-height: 35px;
+    }
+
+    .children .portrait {
+        grid-column: 1;
+        grid-row: 2;
+        height: auto;
+        min-height: 230px;
+        margin: 0 0 12px 12px;
+    }
+
+    .children .person-info {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 7px 12px 16px;
+    }
+
+    .children .person-info h3 {
+        font-size: 19px;
+    }
+
+    .children .person-info p {
+        font-size: 10px;
+    }
+
+    .children .person-info h4 {
+        font-size: 10px;
+    }
+
+    .children .jp-name {
+        font-size: 22px;
+    }
+
+    .children .portrait-label {
+        font-size: 7px;
+        left: 5px;
+        bottom: 5px;
+        padding: 4px 5px;
+    }
+
+    .children .person-card::before {
+        left: -15px;
+        top: 50%;
+        height: 1px;
+        width: 15px;
+    }
+
+    .tree-caption {
+        margin-top: 35px;
+    }
+
+    .tree-caption p {
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 230px 170px;
+        gap: 10px;
+    }
+
+    .gallery-large {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .gallery-overlay {
+        padding: 25px 10px 12px;
+        gap: 8px;
+    }
+
+    .gallery-overlay span {
+        font-size: 20px;
+    }
+
+    .gallery-overlay p {
+        font-size: 9px;
+    }
+
+    .closing {
+        padding: 65px 7%;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+    .hero h1 {
+        font-size: 56px;
+    }
+
+    .children .person-card {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .children .person-info {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .children .person-info h3 {
+        font-size: 17px;
+    }
+
+    .children .person-info p {
+        font-size: 9px;
+    }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* Garis yang menghubungkan ayah dan ibu */
+.parents::before {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: calc(100% - 40px);
+    height: 1px;
+    background: var(--sage);
+    transform: translate(-50%, -50%);
+}
+
+/* Kartu tetap berada di atas garis */
+.parents .person-card {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   FAMILY TREE CONNECTORS - CLEAN VERSION
+   Garis siku-siku, menyatu, dan presisi
+========================================= */
+
+/* BARIS AYAH DAN IBU */
+.parents {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 270px));
+    justify-content: center;
+    gap: 70px;
+
+    /* Ruang untuk garis dari kartu orang tua */
+    padding-bottom: 35px;
+}
+
+/* Garis horizontal yang menyambungkan kedua kartu */
+.parents::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 340px;
+    max-width: calc(100% - 40px);
+    height: 2px;
+    background: #79634f;
+    transform: translateX(-50%);
+}
+
+/* Garis vertikal dari masing-masing kartu ke garis horizontal */
+.parents .person-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -35px;
+    width: 2px;
+    height: 35px;
+    background: #79634f;
+    transform: translateX(-50%);
+}
+
+/* KARTU ORANG TUA */
+.parents .person-card {
+    position: relative;
+    z-index: 1;
+}
+
+/* RUANG PENGHUBUNG ORANG TUA KE ANAK */
+.parent-connector {
+    position: relative;
+    width: 100%;
+    height: 70px;
+}
+
+/* Garis vertikal turun dari tengah orang tua */
+.parent-connector::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 50px;
+    background: #79634f;
+    transform: translateX(-50%);
+}
+
+/* Garis horizontal penghubung tiga anak */
+.parent-connector::after {
+    content: "";
+    position: absolute;
+    top: 50px;
+    left: 16.6667%;
+    right: 16.6667%;
+    height: 2px;
+    background: #79634f;
+}
+
+/* Garis vertikal tengah sampai ke cabang anak */
+.parent-connector span {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #79634f;
+    transform: translateX(-50%);
+}
+
+/* BARIS ANAK-ANAK */
+.children {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    padding-top: 0;
+}
+
+/* Setiap anak tersambung dari garis horizontal ke kartu */
+.children .person-card {
+    position: relative;
+    z-index: 1;
+}
+
+.children .person-card::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #79634f;
+    transform: translateX(-50%);
+}
+
+/* Pastikan garis tidak terpotong oleh kartu */
+.parents,
+.parent-connector,
+.children {
+    overflow: visible;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+@media (min-width: 601px) and (max-width: 900px) {
+    .parents {
+        gap: 35px;
+        padding-bottom: 30px;
+        grid-template-columns: repeat(2, minmax(0, 260px));
+    }
+
+    .parents::before {
+        width: 295px;
+    }
+
+    .parents .person-card::after {
+        bottom: -30px;
+        height: 30px;
+    }
+
+    .parent-connector {
+        height: 65px;
+    }
+
+    .parent-connector::before {
+        height: 45px;
+    }
+
+    .parent-connector::after {
+        top: 45px;
+    }
+
+    .parent-connector span {
+        top: 45px;
+        height: 20px;
+    }
+
+    .children .person-card::before {
+        top: -20px;
+        height: 20px;
+    }
+}
+
+/* =========================================
+   HP: KARTU ANAK MENJADI SATU KOLOM
+========================================= */
+@media (max-width: 600px) {
+    .parents {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-bottom: 25px;
+    }
+
+    .parents::before {
+        width: calc(100% - 20px);
+    }
+
+    .parents .person-card::after {
+        bottom: -25px;
+        height: 25px;
+    }
+
+    .parent-connector {
+        height: 25px;
+    }
+
+    .parent-connector::before {
+        height: 25px;
+    }
+
+    /* Percabangan tiga anak tidak digunakan pada tampilan HP */
+    .parent-connector::after,
+    .parent-connector span {
+        display: none;
+    }
+
+    .children {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-left: 15px;
+    }
+
+    .children .person-card::before {
+        top: -22px;
+        left: 50%;
+        width: 2px;
+        height: 22px;
+    }
+}
